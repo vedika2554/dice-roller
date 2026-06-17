@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Document</title>
+
+ <style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+
+#dice {
+    width: 200px;
+    height: 200px;
+}
+
+.button {
+    margin-top: 20px;
+    padding: 15px 30px;
+   width: 90%;
+    max-width: 580px;
+    height: 89px;
+    font-size: 45px;
+    border: none;
+    border-radius: 10px;
+    background-color: royalblue;
+    color: white;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: #214fc6;
+}
+
+@media (max-width: 600px) {
+
+    #dice {
+        width: 280px;
+        height: 280px;
+    }
+
+    .button {
+        width: 580px;
+        height: 89px;
+        font-size: 45px;
+       
+    }
+}
+
+</style>
+
+  </head>
+  <body>
+    <img src="https://cdn-icons-png.flaticon.com/128/0/751.png" alt="" id="dice"  />
+    <br><br>
+    <button type="button" class="button" onclick="rollDice()">Roll The Dice</button>
+
+    <script>
+      const diceImg = document.getElementById("dice");
+
+      function rollDice() {
+        const min = 1;
+        const max = 7;
+        const randomNumber = Math.floor(Math.random() * (max - min)) + min;
+
+        if (randomNumber == 1) {
+          diceImg.src = "https://cdn-icons-png.flaticon.com/128/0/751.png";
+        } else if (randomNumber == 2) {
+          diceImg.src = "https://cdn-icons-png.flaticon.com/128/0/2.png";
+        } else if (randomNumber == 3) {
+          diceImg.src = "https://cdn-icons-png.flaticon.com/128/0/255.png";
+        } else if (randomNumber == 4) {
+          diceImg.src = "https://cdn-icons-png.flaticon.com/128/0/963.png";
+        } else if (randomNumber == 5) {
+          diceImg.src = "https://cdn-icons-png.flaticon.com/128/565/565745.png";
+        } else {
+          diceImg.src = "https://cdn-icons-png.flaticon.com/128/0/165.png";
+        }
+      }
+    </script>
+  </body>
+</html>
